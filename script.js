@@ -1814,7 +1814,7 @@ function renderCategoryNavigator() {
         const isActive = cat === activeMain;
         const catSlug = createSEOSlug(cat);
         html += `
-            <a href="${SITE_URL}category/${catSlug}/" class="category-card ${isActive ? 'active' : ''}" onclick="filterByCategory('${cat}', 'all', event)">
+            <a href="${SITE_URL}${catSlug}/" class="category-card ${isActive ? 'active' : ''}" onclick="filterByCategory('${cat}', 'all', event)">
                 <i class="${icon}"></i>
                 <h3>${cat}</h3>
             </a>
@@ -1826,11 +1826,11 @@ function renderCategoryNavigator() {
         if (activeMain !== 'all' && categoryData[activeMain]) {
             subNav.classList.remove('hidden');
             const catSlug = createSEOSlug(activeMain);
-            let subHtml = `<a href="${SITE_URL}category/${catSlug}/" class="subcategory-pill ${activeSub === 'all' ? 'active' : ''}" onclick="filterByCategory('${activeMain}', 'all', event)">All ${activeMain}</a>`;
+            let subHtml = `<a href="${SITE_URL}${catSlug}/" class="subcategory-pill ${activeSub === 'all' ? 'active' : ''}" onclick="filterByCategory('${activeMain}', 'all', event)">All ${activeMain}</a>`;
             categoryData[activeMain].forEach(sub => {
                 const isSubActive = sub === activeSub;
                 const subSlug = createSEOSlug(sub);
-                subHtml += `<a href="${SITE_URL}category/${catSlug}/${subSlug}/" class="subcategory-pill ${isSubActive ? 'active' : ''}" onclick="filterByCategory('${activeMain}', '${sub}', event)">${sub}</a>`;
+                subHtml += `<a href="${SITE_URL}${catSlug}/${subSlug}/" class="subcategory-pill ${isSubActive ? 'active' : ''}" onclick="filterByCategory('${activeMain}', '${sub}', event)">${sub}</a>`;
             });
             subNav.innerHTML = subHtml;
         } else {

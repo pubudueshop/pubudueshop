@@ -375,7 +375,7 @@ function injectProductContent(page, product, pageUrl) {
         "sku": `PE-${product.id}`,
         ...(cleanModel ? { "mpn": cleanModel } : {}),
         "itemCondition": "https://schema.org/NewCondition",
-        "brand": { "@type": "Brand", "name": product.brand || "Pubudu Electronics" },
+        "brand": { "@type": "Brand", "name": product.brand || "IC House" },
         "offers": {
             "@type": "Offer",
             "url": pageUrl,
@@ -419,7 +419,7 @@ function injectProductContent(page, product, pageUrl) {
                     }
                 }
             },
-            "seller": { "@type": "Organization", "name": "Pubudu Electronics" }
+            "seller": { "@type": "Organization", "name": "IC House" }
         }
     };
 
@@ -454,7 +454,7 @@ function injectProductContent(page, product, pageUrl) {
                 <!-- Left: Image Col (40%) -->
                 <div class="md:w-2/5 p-6 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col items-center">
                     <div class="w-full aspect-square relative bg-white border border-gray-100 rounded-lg overflow-hidden group" style="cursor:zoom-in;">
-                        <img src="${product.image}" alt="${cleanTitle} - Buy in Sri Lanka | Pubudu Electronics" class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110" id="main-product-img" loading="eager" onclick="openZoom(this.src)">
+                        <img src="${product.image}" alt="${cleanTitle} - Buy in Sri Lanka | IC House" class="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110" id="main-product-img" loading="eager" onclick="openZoom(this.src)">
                         <div class="absolute bottom-4 right-4 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-gray-600 shadow-sm border border-gray-200 md:block hidden">
                             <i class="fas fa-search-plus mr-1"></i> Click to Zoom
                         </div>
@@ -462,7 +462,7 @@ function injectProductContent(page, product, pageUrl) {
                     ${product.images && product.images.length > 1 ? `
                     <div class="flex gap-2 mt-4 overflow-x-auto pb-2 w-full scrollbar-hide">
                         ${product.images.map((img, idx) => `
-                            <img src="${img}" alt="${cleanTitle} image ${idx + 1} - Pubudu Electronics Sri Lanka"
+                            <img src="${img}" alt="${cleanTitle} image ${idx + 1} - IC House Sri Lanka"
                                 class="w-20 h-20 object-contain p-1 border-2 ${idx === 0 ? 'border-blue-500' : 'border-gray-100'} rounded-md cursor-pointer hover:border-blue-500 transition-colors bg-white flex-shrink-0"
                                 onclick="switchProductImage(this, '${img}')"
                                 loading="lazy">
@@ -755,7 +755,7 @@ function closeZoom() {
 
     if (waBtn) {
         waBtn.addEventListener('click', function() {
-            var msg = 'Check out this product at Pubudu Electronics: *' + productName + '* | ' + pageUrl;
+            var msg = 'Check out this product at IC House: *' + productName + '* | ' + pageUrl;
             window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         });
     }
@@ -945,6 +945,7 @@ function generateHtmlSitemap(productList, categoryMap) {
     Object.keys(categoryMap).sort().forEach(cat => {
         const catSlug = createSEOSlug(cat);
         const prodsInCat = productList.filter(p => p.mainCategory === cat);
+        if (prodsInCat.length === 0) return;
         
         let prodsHtml = prodsInCat.map(p => {
             const slug = createSEOSlug(p.title);
@@ -966,8 +967,8 @@ function generateHtmlSitemap(productList, categoryMap) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML Sitemap - All Products & Categories | Pubudu Electronics</title>
-    <meta name="description" content="Complete directory and sitemap of all original electronic components, modules, sensors, ICs and tools available in Sri Lanka at Pubudu Electronics.">
+    <title>HTML Sitemap - All Products & Categories | IC House</title>
+    <meta name="description" content="Complete directory and sitemap of all original electronic components, sensors, ICs and tools available in Sri Lanka at IC House.">
     <link rel="canonical" href="${SITE_URL}sitemap.html">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" href="/favicon.png">
@@ -996,8 +997,8 @@ function generateHtmlSitemap(productList, categoryMap) {
     <div class="sitemap-container">
         <a href="/" class="back-home">&larr; Back to Home</a>
         <div class="sitemap-header">
-            <h1>Pubudu Electronics - Product Directory & Sitemap</h1>
-            <p>Complete directory of all original electronic components, sensors, microcontrollers, and tools available in Sri Lanka.</p>
+            <h1>IC House - Product Directory & Sitemap</h1>
+            <p>Complete directory of all original electronic components, sensors, microcontrollers, and ICs available in Sri Lanka.</p>
         </div>
         <div class="sitemap-grid">
             ${catSections}
@@ -1041,7 +1042,7 @@ function generateRedirectStubs(redirectMap) {
     <meta http-equiv="refresh" content="0; url=${fullNewPath}">
     <link rel="canonical" href="${canonicalUrl}">
     <meta name="robots" content="index, follow">
-    <title>Redirecting... | Pubudu Electronics</title>
+    <title>Redirecting... | IC House</title>
     <script>window.location.replace("${fullNewPath}");</script>
 </head>
 <body style="font-family:sans-serif;text-align:center;padding:2rem;">
@@ -1345,8 +1346,9 @@ async function run() {
                 ...(p.secondaryKeywords || p.keywords || []),
                 'Sri Lanka',
                 'buy Sri Lanka',
-                'Pubudu Electronics',
-                'electronic components Sri Lanka'
+                'IC House',
+                'electronic components Sri Lanka',
+                'integrated circuits Sri Lanka'
             ].filter(Boolean))).join(', ');
             page = page.replace(/<meta name="keywords"\s+content=".*?"/s, `<meta name="keywords" content="${productKeywords}"`);
             

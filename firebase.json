@@ -695,6 +695,226 @@
                 "source": "/timers-oscillators/timer-ics/icm7555ipaz-cmos-555-timer-ic-8pin-pdip-buy-original-renesas-intersil-ic-in-sri-lanka-ichouselk/",
                 "destination": "/timers-oscillators/timer-ics/icm7555ipaz-cmos-555-timer-ic-8pin-pdip-buy-original/",
                 "type": 301
+            },
+            {
+                "source": "/products/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-1796021029276",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-1796021029276/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb-f",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb-f/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb-flash-lqfp100",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb-flash-lqfp100/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/",
+                "type": 301
+            },
+            {
+                "source": "/products/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-p-1796021612654",
+                "destination": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/",
+                "type": 301
+            },
+            {
+                "source": "/products/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-p-1796021612654/",
+                "destination": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/",
+                "type": 301
+            },
+            {
+                "source": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor-i",
+                "destination": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/",
+                "type": 301
+            },
+            {
+                "source": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor-i/",
+                "destination": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/",
+                "type": 301
+            },
+            {
+                "source": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor-ic-mvsilicon-ichouselk",
+                "destination": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/",
+                "type": 301
+            },
+            {
+                "source": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor-ic-mvsilicon-ichouselk/",
+                "destination": "/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortex-1796022220329",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortex-1796022220329/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3-microco",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3-microco/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3-microcontroller-ic-16kb-flash-24mhz-lqfp48-original-smd-chip",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3-microcontroller-ic-16kb-flash-24mhz-lqfp48-original-smd-chip/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm-1796022757042",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm-1796022757042/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3-microcon",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3-microcon/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3-microcontroller-ic-256kb-flash-24mhz-lqfp100-buy-online-in-sri-lanka-ichouselk",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3-microcontroller-ic-256kb-flash-24mhz-lqfp100-buy-online-in-sri-lanka-ichouselk/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-1796023028979",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/",
+                "type": 301
+            },
+            {
+                "source": "/products/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-1796023028979/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic-100lqfp",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic-100lqfp/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic-100lqfp-buy-online-in-sri-lanka",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic-100lqfp-buy-online-in-sri-lanka/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/",
+                "type": 301
+            },
+            {
+                "source": "/products/sti3411a-s15b-2a-synchronous-buck-dcdc-converter-i-1796025981795",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/sti3411a-s15b-2a-synchronous-buck-dcdc-converter-ic-sot235/",
+                "type": 301
+            },
+            {
+                "source": "/products/sti3411a-s15b-2a-synchronous-buck-dcdc-converter-i-1796025981795/",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/sti3411a-s15b-2a-synchronous-buck-dcdc-converter-ic-sot235/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck-1796026860089",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck-1796026860089/",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck-converter",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck-converter/",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck-converter-ic-10pin-hvssop-texas-instruments",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck-converter-ic-10pin-hvssop-texas-instruments/",
+                "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/",
+                "type": 301
+            },
+            {
+                "source": "/products/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-1796027584074",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/",
+                "type": 301
+            },
+            {
+                "source": "/products/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-1796027584074/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz-soic",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz-soic/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz-soic14-atmel-microchip",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/",
+                "type": 301
+            },
+            {
+                "source": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz-soic14-atmel-microchip/",
+                "destination": "/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/",
+                "type": 301
             }
         ]
     },

@@ -379,6 +379,38 @@
     "https://ichouse.lk/timers-oscillators/timer-ics/icm7555ipaz-cmos-555-timer-ic-8pin-pdip-buy-original/": {
       "hash": "1c2219c40bcad6ad1008abaaa05ba05e",
       "lastmod": "2026-11-27"
+    },
+    "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vbt6b-arm-cortexm3-32bit-microcontroller-ic-128kb/": {
+      "hash": "3f1861eb013d6f654b35e6bb1dbabd90",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/audio-wireless-dsp-processors/bluetooth-audio-ics/bp1048-bp1048b2-lqfp48-32bit-bluetooth-audio-dsp-processor/": {
+      "hash": "92d826f2764c4f6d0c1732f5e678bc0d",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100c4t6b-stmicroelectronics-32bit-arm-cortexm3/": {
+      "hash": "4ec24852c638137158e6fa2973e9574c",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100vct6-stmicroelectronics-32bit-arm-cortexm3/": {
+      "hash": "34429e623248b8fc6030d8ed256721c9",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/": {
+      "hash": "39953e12ff9c3d4a9e66b2dd2732fe39",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/sti3411a-s15b-2a-synchronous-buck-dcdc-converter-ic-sot235/": {
+      "hash": "39af1a4c3b3bed8fc4313d898d8cc5ef",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/": {
+      "hash": "53aa2ae2beea18f3a43b112183b934e1",
+      "lastmod": "2026-11-30"
+    },
+    "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/": {
+      "hash": "eb649747bd6a63243c281da13478f192",
+      "lastmod": "2026-11-30"
     }
   }
 }

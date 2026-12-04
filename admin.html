@@ -388,7 +388,12 @@
         }
 
         .status-pending { background: #fef9c3; color: #854d0e; }
+        .status-checking-availability { background: #fef3c7; color: #92400e; }
         .status-sourcing { background: #dbeafe; color: #1e40af; }
+        .status-customer-approved { background: #e0e7ff; color: #3730a3; }
+        .status-ordered { background: #e0f2fe; color: #0369a1; }
+        .status-order-received { background: #ede9fe; color: #5b21b6; }
+        .status-ready-to-deliver { background: #d1fae5; color: #065f46; }
         .status-delivered { background: #dcfce7; color: #166534; }
         .status-cancelled { background: #fee2e2; color: #991b1b; }
         .status-confirmed { background: #dbeafe; color: #1e40af; }
@@ -402,6 +407,72 @@
             border-radius: 4px;
             border: 1px solid var(--border);
             background: white;
+        }
+
+        .req-meta-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.76rem;
+            min-width: 145px;
+        }
+
+        .req-meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .req-meta-row strong {
+            color: var(--text-dark, #1e293b);
+            font-weight: 600;
+        }
+
+        .req-profit-pill {
+            display: inline-block;
+            margin-top: 0.2rem;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .req-profit-pill.loss {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .req-form-section {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .req-form-section h3 {
+            margin: 0 0 0.85rem 0;
+            font-size: 0.95rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .req-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .req-grid-2 {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ===== TAB NAVIGATION ===== */
@@ -564,21 +635,40 @@
 
             <!-- ===== TAB 2: PART REQUESTS ===== -->
             <div id="tab-requests" class="tab-panel">
-                <div class="admin-header">
+                <div class="admin-header" style="flex-wrap: wrap; gap: 0.75rem;">
                     <h2>Part Requests Management</h2>
-                    <button onclick="loadRequests()" class="btn-primary" style="background: var(--secondary);"><i class="fas fa-sync"></i> Refresh Requests</button>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" onclick="openRequestDetailModal()" class="btn-primary"><i class="fas fa-plus"></i> Add Manual Request</button>
+                        <button type="button" onclick="loadRequests()" class="btn-primary" style="background: var(--secondary);"><i class="fas fa-sync"></i> Refresh Requests</button>
+                    </div>
                 </div>
 
                 <div class="card" style="padding: 1rem;">
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem;">
+                        <input type="text" id="req-filter-search" oninput="filterRequestsTable()" placeholder="Search part number, customer name, phone..." style="flex: 1; min-width: 220px; padding: 0.55rem 0.75rem; font-size: 0.85rem;">
+                        <select id="req-filter-status" onchange="filterRequestsTable()" style="width: auto; min-width: 180px; padding: 0.55rem 0.75rem; font-size: 0.85rem;">
+                            <option value="">All Progress Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Checking Availability">Checking Availability</option>
+                            <option value="Sourcing">Sourcing</option>
+                            <option value="Customer Approved">Customer Approved</option>
+                            <option value="Ordered">Ordered</option>
+                            <option value="Order Received">Order Received</option>
+                            <option value="Ready to Deliver">Ready to Deliver</option>
+                            <option value="Out for Delivery">Out for Delivery</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
                     <div class="requests-table-container">
                         <table class="requests-table">
                             <thead>
                                 <tr>
-                                    <th>Date</th>
-                                    <th>Customer</th>
+                                    <th>Dates</th>
+                                    <th>Customer &amp; Contact</th>
                                     <th>Part Details</th>
-                                    <th>Contact</th>
-                                    <th>Progress</th>
+                                    <th>Pricing</th>
+                                    <th>Order Progress</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -880,6 +970,123 @@
                     </div>
                 </div>
                 <div id="order-detail-body" style="border:1px solid var(--border);border-radius:8px;padding:1.25rem;background:#fafafa;"></div>
+            </div>
+        </div>
+
+        <!-- Part Request Order Detail Modal -->
+        <div id="request-detail-modal" class="modal" onclick="if(event.target===this)closeRequestDetailModal()">
+            <div class="modal-content" style="max-width: 740px;" onclick="event.stopPropagation()">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;">
+                    <h2 id="req-modal-title" style="margin:0;">Update Request Order Details</h2>
+                    <button type="button" onclick="closeRequestDetailModal()" class="btn-danger" style="padding:0.45rem 0.9rem;font-size:0.85rem;">Close</button>
+                </div>
+
+                <form id="request-detail-form" onsubmit="saveRequestDetails(event)">
+                    <input type="hidden" id="req-doc-id">
+
+                    <div class="req-form-section">
+                        <h3><i class="fas fa-calendar-check"></i> Order Tracking &amp; Pricing Details</h3>
+                        <div class="req-grid-2">
+                            <div class="form-group">
+                                <label for="req-received-date">Request Received Date</label>
+                                <input type="date" id="req-received-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-i-order-date">I Order Date (Ordered from Supplier)</label>
+                                <input type="date" id="req-i-order-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-order-price">Order Price (LKR)</label>
+                                <input type="number" id="req-order-price" min="0" step="any" placeholder="e.g. 2500" oninput="updateRequestProfitPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-selling-price">Customer Approved Selling Price (LKR)</label>
+                                <input type="number" id="req-selling-price" min="0" step="any" placeholder="e.g. 3500" oninput="updateRequestProfitPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-order-received-date">Order Received Date (Arrived at Shop)</label>
+                                <input type="date" id="req-order-received-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-delivery-date">Delivery Date</label>
+                                <input type="date" id="req-delivery-date">
+                            </div>
+                        </div>
+
+                        <div class="req-grid-2" style="align-items: end;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="req-status">Order Progress</label>
+                                <select id="req-status">
+                                    <option value="Pending">Pending</option>
+                                    <option value="Checking Availability">Checking Availability</option>
+                                    <option value="Sourcing">Sourcing</option>
+                                    <option value="Customer Approved">Customer Approved</option>
+                                    <option value="Ordered">Ordered</option>
+                                    <option value="Order Received">Order Received</option>
+                                    <option value="Ready to Deliver">Ready to Deliver</option>
+                                    <option value="Out for Delivery">Out for Delivery</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div id="req-profit-preview" style="padding: 0.7rem 0.85rem; border-radius: 8px; background: white; border: 1px solid var(--border); font-size: 0.85rem; color: var(--text-light);">
+                                Estimated Margin: —
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 0.85rem; margin-bottom: 0;">
+                            <label for="req-admin-notes">Admin / Supplier Notes (Optional)</label>
+                            <textarea id="req-admin-notes" rows="2" placeholder="Supplier link, tracking info, courier note..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="req-form-section">
+                        <h3><i class="fas fa-user-cog"></i> Customer &amp; Part Details</h3>
+                        <div class="req-grid-2">
+                            <div class="form-group">
+                                <label for="req-customer-name">Customer Name *</label>
+                                <input type="text" id="req-customer-name" required maxlength="100" placeholder="Customer name">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-phone">Phone Number *</label>
+                                <input type="tel" id="req-phone" required minlength="9" maxlength="25" placeholder="07XXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-whatsapp">WhatsApp Number</label>
+                                <input type="tel" id="req-whatsapp" maxlength="25" placeholder="07XXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-email">Email</label>
+                                <input type="email" id="req-email" placeholder="customer@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-district">District</label>
+                                <input type="text" id="req-district" placeholder="e.g. Colombo">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-part-number">Part Number / Model *</label>
+                                <input type="text" id="req-part-number" required maxlength="150" placeholder="e.g. IRFZ44N">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-category">Category</label>
+                                <input type="text" id="req-category" placeholder="e.g. IC, MOSFET, Transistor">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-quantity">Quantity</label>
+                                <input type="number" id="req-quantity" min="1" value="1">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="req-message">Customer Message / Details</label>
+                            <textarea id="req-message" rows="2" placeholder="Package type, specs, or additional request notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                        <button type="submit" id="req-save-btn" class="btn-primary" style="flex: 1;"><i class="fas fa-save"></i> Save Order Details</button>
+                        <button type="button" onclick="closeRequestDetailModal()" class="btn-video" style="flex: 1;">Cancel</button>
+                    </div>
+                </form>
             </div>
         </div>
 
@@ -2504,6 +2711,58 @@
             }
 
             // ===== REQUESTS MANAGEMENT =====
+            const REQUEST_STATUSES = [
+                'Pending',
+                'Checking Availability',
+                'Sourcing',
+                'Customer Approved',
+                'Ordered',
+                'Order Received',
+                'Ready to Deliver',
+                'Out for Delivery',
+                'Delivered',
+                'Cancelled'
+            ];
+            let cachedRequests = [];
+
+            function pad2(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            function toLocalDateInputValue(val) {
+                if (!val) return '';
+                if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val.trim())) {
+                    return val.trim();
+                }
+                let d = null;
+                if (typeof val.toDate === 'function') {
+                    d = val.toDate();
+                } else if (val instanceof Date) {
+                    d = val;
+                } else if (typeof val.seconds === 'number') {
+                    d = new Date(val.seconds * 1000);
+                }
+                if (!d || isNaN(d.getTime())) return '';
+                return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+            }
+
+            function formatRequestDateDisplay(dateVal, fallbackTs) {
+                const raw = dateVal || toLocalDateInputValue(fallbackTs);
+                if (!raw) return '—';
+                if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+                    const [y, m, d] = raw.split('-').map(Number);
+                    return new Date(y, m - 1, d).toLocaleDateString();
+                }
+                return escHtml(raw);
+            }
+
+            function formatCurrencyLkr(val) {
+                if (val === null || val === undefined || val === '') return null;
+                const num = Number(val);
+                if (!Number.isFinite(num)) return null;
+                return 'LKR ' + num.toLocaleString(undefined, { maximumFractionDigits: 2 });
+            }
+
             async function loadRequests() {
                 const listEl = document.getElementById('requests-list');
                 if (!listEl) return;
@@ -2515,12 +2774,38 @@
                         requests.push({ id: doc.id, ...doc.data() });
                     });
                     requests.sort((a, b) => orderMillis(b.timestamp) - orderMillis(a.timestamp));
-                    renderRequestsList(requests.slice(0, 50));
+                    cachedRequests = requests;
+                    filterRequestsTable();
                 } catch (error) {
                     console.error("Error loading requests:", error);
                     listEl.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ef4444;">Error loading requests.</td></tr>`;
                 }
             }
+
+            function filterRequestsTable() {
+                const searchVal = (document.getElementById('req-filter-search')?.value || '').trim().toLowerCase();
+                const statusVal = document.getElementById('req-filter-status')?.value || '';
+
+                const filtered = cachedRequests.filter(req => {
+                    if (statusVal && (req.status || 'Pending') !== statusVal) return false;
+                    if (!searchVal) return true;
+                    const haystack = [
+                        req.name,
+                        req.phone,
+                        req.whatsapp,
+                        req.email,
+                        req.district,
+                        req.partNumber,
+                        req.category,
+                        req.message,
+                        req.adminNotes
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    return haystack.includes(searchVal);
+                });
+
+                renderRequestsList(filtered.slice(0, 100));
+            }
+            window.filterRequestsTable = filterRequestsTable;
 
             function formatWhatsAppLink(phone, name, partNumber) {
                 if (!phone) return '#';
@@ -2544,51 +2829,240 @@
                 }
 
                 listEl.innerHTML = requests.map(req => {
-                    const date = req.timestamp ? req.timestamp.toDate().toLocaleDateString() : 'N/A';
-                    const statusClass = `status-${req.status ? req.status.toLowerCase().replace(' ', '-') : 'pending'}`;
-                    const waLink = formatWhatsAppLink(req.whatsapp || req.phone, req.name, req.partNumber);
-                    
+                    const reqStatus = req.status || 'Pending';
+                    const sc = statusClass(reqStatus);
+                    const waLink = formatWhatsAppLink(req.whatsapp || req.phone, req.name || '', req.partNumber || '');
+                    const rid = String(req.id).replace(/'/g, '');
+
+                    const reqRecDate = formatRequestDateDisplay(req.requestReceivedDate, req.timestamp);
+                    const iOrderDate = req.iOrderDate ? formatRequestDateDisplay(req.iOrderDate) : null;
+                    const orderRecDate = req.orderReceivedDate ? formatRequestDateDisplay(req.orderReceivedDate) : null;
+                    const deliveryDate = req.deliveryDate ? formatRequestDateDisplay(req.deliveryDate) : null;
+
+                    const orderPriceFmt = formatCurrencyLkr(req.orderPrice);
+                    const sellingPriceFmt = formatCurrencyLkr(req.customerApprovedSellingPrice);
+                    let profitBadge = '';
+                    if (orderPriceFmt && sellingPriceFmt) {
+                        const diff = Number(req.customerApprovedSellingPrice) - Number(req.orderPrice);
+                        const isLoss = diff < 0;
+                        profitBadge = `<span class="req-profit-pill ${isLoss ? 'loss' : ''}">${isLoss ? 'Loss' : 'Profit'}: LKR ${Math.abs(diff).toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>`;
+                    }
+
+                    const statusOptions = REQUEST_STATUSES.includes(reqStatus)
+                        ? REQUEST_STATUSES
+                        : [reqStatus, ...REQUEST_STATUSES];
+                    const optionsHtml = statusOptions.map(label =>
+                        `<option value="${escHtml(label)}" ${reqStatus === label ? 'selected' : ''}>${escHtml(label)}</option>`
+                    ).join('');
+
                     return `
                         <tr>
-                            <td style="white-space: nowrap;">${date}</td>
                             <td>
-                                <b>${req.name}</b><br>
-                                <span style="font-size: 0.75rem; color: var(--text-light);">${req.district}</span>
+                                <div class="req-meta-list">
+                                    <div class="req-meta-row"><span>Req Rec:</span><strong>${reqRecDate}</strong></div>
+                                    ${iOrderDate ? `<div class="req-meta-row"><span>I Order:</span><strong>${iOrderDate}</strong></div>` : ''}
+                                    ${orderRecDate ? `<div class="req-meta-row"><span>Ord Rec:</span><strong>${orderRecDate}</strong></div>` : ''}
+                                    ${deliveryDate ? `<div class="req-meta-row"><span>Delivery:</span><strong>${deliveryDate}</strong></div>` : ''}
+                                </div>
                             </td>
                             <td>
-                                <b>${req.partNumber}</b> (${req.category})<br>
-                                <span style="font-size: 0.75rem;">Qty: ${req.quantity}</span>
-                                <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 4px;">${req.message || ''}</p>
+                                <b>${escHtml(req.name || 'N/A')}</b><br>
+                                <span style="font-size: 0.75rem; color: var(--text-light);">${escHtml(req.district || '')}</span><br>
+                                <a href="tel:${escHtml(req.phone || '')}" style="color: var(--primary); text-decoration: none; font-size: 0.8rem;">${escHtml(req.phone || '')}</a>
+                                ${req.phone || req.whatsapp ? `<br><a href="${waLink}" target="_blank" style="color: #25d366; font-size: 0.8rem; text-decoration: none;"><i class="fab fa-whatsapp"></i> Chat</a>` : ''}
                             </td>
                             <td>
-                                <a href="tel:${req.phone}" style="color: var(--primary); text-decoration: none;">${req.phone}</a><br>
-                                <a href="${waLink}" target="_blank" style="color: #25d366; font-size: 0.8rem; text-decoration: none;">
-                                    <i class="fab fa-whatsapp"></i> Chat
-                                </a>
+                                <b>${escHtml(req.partNumber || 'N/A')}</b> <span style="font-size:0.75rem;color:var(--text-light);">(${escHtml(req.category || 'General')})</span><br>
+                                <span style="font-size: 0.75rem;">Qty: ${escHtml(req.quantity || 1)}</span>
+                                ${req.message ? `<p style="font-size: 0.75rem; color: var(--text-light); margin: 4px 0 0 0;">${escHtml(req.message)}</p>` : ''}
+                                ${req.adminNotes ? `<p style="font-size: 0.72rem; color: #0369a1; background: #f0f9ff; padding: 3px 6px; border-radius: 4px; margin: 4px 0 0 0;"><i class="fas fa-sticky-note"></i> ${escHtml(req.adminNotes)}</p>` : ''}
                             </td>
                             <td>
-                                <select class="status-select ${statusClass}" onchange="updateRequestStatus('${req.id}', this.value)">
-                                    <option value="Pending" ${req.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                                    <option value="Checking Availability" ${req.status === 'Checking Availability' ? 'selected' : ''}>Checking...</option>
-                                    <option value="Sourcing" ${req.status === 'Sourcing' ? 'selected' : ''}>Sourcing</option>
-                                    <option value="Ready to Deliver" ${req.status === 'Ready to Deliver' ? 'selected' : ''}>Ready</option>
-                                    <option value="Delivered" ${req.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                                    <option value="Cancelled" ${req.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                <div class="req-meta-list" style="min-width: 135px;">
+                                    <div class="req-meta-row"><span>Order Price:</span><strong>${orderPriceFmt ? escHtml(orderPriceFmt) : '—'}</strong></div>
+                                    <div class="req-meta-row"><span>Approved Sell:</span><strong>${sellingPriceFmt ? escHtml(sellingPriceFmt) : '—'}</strong></div>
+                                    ${profitBadge}
+                                </div>
+                            </td>
+                            <td>
+                                <select class="status-select ${sc}" onchange="updateRequestStatus('${rid}', this.value)">
+                                    ${optionsHtml}
                                 </select>
                             </td>
-                            <td>
-                                <button type="button" class="btn-danger" style="padding:0.35rem 0.75rem;font-size:0.8rem;" onclick="deleteRequest('${req.id}')" title="Permanently delete this request"><i class="fas fa-trash"></i></button>
+                            <td style="white-space: nowrap;">
+                                <div style="display: flex; gap: 0.4rem;">
+                                    <button type="button" class="btn-edit" style="padding:0.35rem 0.65rem;font-size:0.8rem;" onclick="openRequestDetailModal('${rid}')" title="Manually update order details"><i class="fas fa-edit"></i> Update</button>
+                                    <button type="button" class="btn-danger" style="padding:0.35rem 0.65rem;font-size:0.8rem;" onclick="deleteRequest('${rid}')" title="Permanently delete this request"><i class="fas fa-trash"></i></button>
+                                </div>
                             </td>
                         </tr>
                     `;
                 }).join('');
             }
 
+            function updateRequestProfitPreview() {
+                const preview = document.getElementById('req-profit-preview');
+                if (!preview) return;
+                const opRaw = document.getElementById('req-order-price')?.value;
+                const spRaw = document.getElementById('req-selling-price')?.value;
+                if (opRaw === '' || spRaw === '' || opRaw == null || spRaw == null) {
+                    preview.innerHTML = 'Estimated Margin: <strong>—</strong>';
+                    preview.style.color = 'var(--text-light)';
+                    return;
+                }
+                const op = Number(opRaw);
+                const sp = Number(spRaw);
+                if (!Number.isFinite(op) || !Number.isFinite(sp)) {
+                    preview.innerHTML = 'Estimated Margin: <strong>—</strong>';
+                    return;
+                }
+                const diff = sp - op;
+                const color = diff >= 0 ? '#166534' : '#991b1b';
+                const label = diff >= 0 ? 'Profit' : 'Loss';
+                preview.style.color = color;
+                preview.innerHTML = `${label}: <strong>LKR ${Math.abs(diff).toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong>`;
+            }
+            window.updateRequestProfitPreview = updateRequestProfitPreview;
+
+            async function openRequestDetailModal(requestId = null) {
+                const modal = document.getElementById('request-detail-modal');
+                const form = document.getElementById('request-detail-form');
+                const titleEl = document.getElementById('req-modal-title');
+                if (!modal || !form) return;
+
+                form.reset();
+                document.getElementById('req-doc-id').value = requestId || '';
+
+                if (requestId) {
+                    titleEl.textContent = 'Update Request Order Details';
+                    let req = cachedRequests.find(r => r.id === requestId);
+                    if (!req) {
+                        try {
+                            const doc = await firebase.firestore().collection('requests').doc(requestId).get();
+                            if (doc.exists) req = { id: doc.id, ...doc.data() };
+                        } catch (e) {
+                            console.error('Failed to fetch request:', e);
+                        }
+                    }
+                    if (!req) {
+                        alert('Request not found.');
+                        return;
+                    }
+
+                    document.getElementById('req-received-date').value = req.requestReceivedDate || toLocalDateInputValue(req.timestamp);
+                    document.getElementById('req-i-order-date').value = toLocalDateInputValue(req.iOrderDate);
+                    document.getElementById('req-order-price').value = (req.orderPrice !== null && req.orderPrice !== undefined) ? req.orderPrice : '';
+                    document.getElementById('req-selling-price').value = (req.customerApprovedSellingPrice !== null && req.customerApprovedSellingPrice !== undefined) ? req.customerApprovedSellingPrice : '';
+                    document.getElementById('req-order-received-date').value = toLocalDateInputValue(req.orderReceivedDate);
+                    document.getElementById('req-delivery-date').value = toLocalDateInputValue(req.deliveryDate);
+
+                    const statusSelect = document.getElementById('req-status');
+                    const curStatus = req.status || 'Pending';
+                    if (!Array.from(statusSelect.options).some(opt => opt.value === curStatus)) {
+                        const opt = document.createElement('option');
+                        opt.value = curStatus;
+                        opt.textContent = curStatus;
+                        statusSelect.appendChild(opt);
+                    }
+                    statusSelect.value = curStatus;
+
+                    document.getElementById('req-admin-notes').value = req.adminNotes || '';
+                    document.getElementById('req-customer-name').value = req.name || '';
+                    document.getElementById('req-phone').value = req.phone || '';
+                    document.getElementById('req-whatsapp').value = req.whatsapp || '';
+                    document.getElementById('req-email').value = req.email || '';
+                    document.getElementById('req-district').value = req.district || '';
+                    document.getElementById('req-part-number').value = req.partNumber || '';
+                    document.getElementById('req-category').value = req.category || '';
+                    document.getElementById('req-quantity').value = req.quantity || 1;
+                    document.getElementById('req-message').value = req.message || '';
+                } else {
+                    titleEl.textContent = 'Add Manual Part Request';
+                    document.getElementById('req-received-date').value = toLocalDateInputValue(new Date());
+                    document.getElementById('req-quantity').value = 1;
+                    document.getElementById('req-status').value = 'Pending';
+                }
+
+                updateRequestProfitPreview();
+                modal.classList.add('active');
+            }
+            window.openRequestDetailModal = openRequestDetailModal;
+
+            function closeRequestDetailModal() {
+                const modal = document.getElementById('request-detail-modal');
+                if (modal) modal.classList.remove('active');
+            }
+            window.closeRequestDetailModal = closeRequestDetailModal;
+
+            async function saveRequestDetails(e) {
+                e.preventDefault();
+                const docId = document.getElementById('req-doc-id').value.trim();
+                const saveBtn = document.getElementById('req-save-btn');
+                const origHtml = saveBtn ? saveBtn.innerHTML : '';
+
+                const name = document.getElementById('req-customer-name').value.trim();
+                const phone = document.getElementById('req-phone').value.trim();
+                const partNumber = document.getElementById('req-part-number').value.trim();
+
+                if (!name || !phone || !partNumber) {
+                    alert('Customer Name, Phone Number, and Part Number are required.');
+                    return;
+                }
+
+                const orderPriceRaw = document.getElementById('req-order-price').value.trim();
+                const sellingPriceRaw = document.getElementById('req-selling-price').value.trim();
+
+                const payload = {
+                    name,
+                    phone,
+                    whatsapp: document.getElementById('req-whatsapp').value.trim(),
+                    email: document.getElementById('req-email').value.trim(),
+                    district: document.getElementById('req-district').value.trim(),
+                    partNumber,
+                    category: document.getElementById('req-category').value.trim() || 'IC',
+                    quantity: document.getElementById('req-quantity').value.trim() || '1',
+                    message: document.getElementById('req-message').value.trim(),
+                    requestReceivedDate: document.getElementById('req-received-date').value || null,
+                    iOrderDate: document.getElementById('req-i-order-date').value || null,
+                    orderPrice: orderPriceRaw !== '' ? Number(orderPriceRaw) : null,
+                    customerApprovedSellingPrice: sellingPriceRaw !== '' ? Number(sellingPriceRaw) : null,
+                    orderReceivedDate: document.getElementById('req-order-received-date').value || null,
+                    deliveryDate: document.getElementById('req-delivery-date').value || null,
+                    status: document.getElementById('req-status').value || 'Pending',
+                    adminNotes: document.getElementById('req-admin-notes').value.trim(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                try {
+                    if (saveBtn) {
+                        saveBtn.disabled = true;
+                        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                    }
+                    if (docId) {
+                        await firebase.firestore().collection('requests').doc(docId).update(payload);
+                    } else {
+                        payload.timestamp = firebase.firestore.FieldValue.serverTimestamp();
+                        await firebase.firestore().collection('requests').add(payload);
+                    }
+                    closeRequestDetailModal();
+                    await loadRequests();
+                } catch (error) {
+                    console.error('Error saving request details:', error);
+                    alert('Failed to save request details: ' + (error.message || error));
+                } finally {
+                    if (saveBtn) {
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = origHtml;
+                    }
+                }
+            }
+            window.saveRequestDetails = saveRequestDetails;
 
             async function updateRequestStatus(requestId, newStatus) {
                 try {
                     await firebase.firestore().collection("requests").doc(requestId).update({
-                        status: newStatus
+                        status: newStatus,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     });
                     console.log(`Status updated to ${newStatus}`);
                     loadRequests(); // Refresh to update colors
@@ -2597,6 +3071,7 @@
                     alert("Failed to update status.");
                 }
             }
+            window.updateRequestStatus = updateRequestStatus;
 
             async function deleteRequest(requestId) {
                 if (!confirm('Are you sure you want to permanently delete this request? This cannot be undone.')) return;

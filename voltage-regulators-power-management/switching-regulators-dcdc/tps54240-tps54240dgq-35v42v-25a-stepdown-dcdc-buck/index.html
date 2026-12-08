@@ -409,20 +409,20 @@
                     <table class="w-full text-left">
                         <tbody>
             <tr class="bg-white">
+                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Condition</td>
+                <td class="px-4 py-3 text-sm text-gray-600 border-b">Brand new</td>
+            </tr>
+            <tr class="bg-gray-50">
+                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Model</td>
+                <td class="px-4 py-3 text-sm text-gray-600 border-b">TPS54240 TPS54240DGQ</td>
+            </tr>
+            <tr class="bg-white">
                 <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Brand</td>
                 <td class="px-4 py-3 text-sm text-gray-600 border-b">Generic</td>
             </tr>
             <tr class="bg-gray-50">
                 <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Category</td>
                 <td class="px-4 py-3 text-sm text-gray-600 border-b">Switching Regulators / DC-DC</td>
-            </tr>
-            <tr class="bg-white">
-                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Model</td>
-                <td class="px-4 py-3 text-sm text-gray-600 border-b">TPS54240 TPS54240DGQ</td>
-            </tr>
-            <tr class="bg-gray-50">
-                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Condition</td>
-                <td class="px-4 py-3 text-sm text-gray-600 border-b">Brand new</td>
             </tr></tbody>
                     </table>
                 </div>
@@ -456,9 +456,7 @@
 <h3><strong>Pin Configuration (10-Pin HVSSOP – DGQ)</strong></h3>
 <div class="table-responsive"><table class="spec-table"><thead><tr><th>Pin No.</th><th>Pin Name</th><th>Type</th><th>Function Description</th></tr></thead><tbody><tr><td>1</td><td>BOOT</td><td>Output</td><td>Bootstrap capacitor connection (connect a 0.1 µF ceramic capacitor between BOOT and PH to drive the internal high-side MOSFET).</td></tr><tr><td>2</td><td>VIN</td><td>Input</td><td>Power supply input pin (3.5 V to 42 V). Requires low-ESR ceramic input decoupling capacitors close to the pin.</td></tr><tr><td>3</td><td>EN</td><td>Input</td><td>Enable and adjustable UVLO pin. Float to enable via internal pull-up; pull below 1.2 V to shut down; use a resistor divider to set custom input UVLO.</td></tr><tr><td>4</td><td>SS/TR</td><td>Input</td><td>Slow-start and voltage tracking pin. Connect an external capacitor to GND to program output startup ramp time.</td></tr><tr><td>5</td><td>RT/CLK</td><td>Input</td><td>Switching frequency timing resistor (RT to GND) or external clock synchronization input (CLK).</td></tr><tr><td>6</td><td>PWRGD</td><td>Output</td><td>Open-drain Power Good flag. Asserts low if output voltage falls outside regulation, during soft-start, shutdown, or thermal fault.</td></tr><tr><td>7</td><td>VSENSE</td><td>Input</td><td>Inverting input of the internal error amplifier. Connect to the output feedback resistor divider (regulates to 0.8 V).</td></tr><tr><td>8</td><td>COMP</td><td>Output</td><td>Error amplifier output. Connect external loop frequency compensation components (resistor/capacitors) to this pin.</td></tr><tr><td>9</td><td>GND</td><td>Ground</td><td>Signal and power ground return.</td></tr><tr><td>10</td><td>PH</td><td>Input / Switch</td><td>Switching node (source of internal high-side MOSFET). Connect to power inductor and catch Schottky diode.</td></tr><tr><td>11</td><td>PowerPAD™</td><td>Thermal / GND</td><td>Exposed bottom thermal pad. Must be soldered directly to the PCB ground plane with thermal vias for proper electrical grounding and heat dissipation.</td></tr></tbody></table></div>
 <h3><strong>Common Applications &amp;amp; Repair Use Cases</strong></h3>
-<ul><li><strong>12 V and 24 V Industrial &amp;amp; Commercial Power Supplies:</strong> PLC controllers, industrial sensors, factory automation boards, and Din-rail power modules.</li><li><strong>Telecom &amp;amp; Networking Equipment:</strong> Routers, PoE auxiliary rails, GSM/GPRS fleet tracking modules, and base station sub-circuits.</li></ul>
-<p>�� <strong>Security &amp;amp; Metering Systems:</strong> CCTV DVR/NVR motherboards, access control panels, alarm systems, and smart e-meters.</p>
-<ul><li><strong>Automotive &amp;amp; Battery-Powered Systems:</strong> 12 V / 24 V vehicle step-down adapters, GPS trackers, and lithium battery management auxiliary converters.</li><li><strong>Electronics Repair &amp;amp; Maintenance:</strong> Direct OEM replacement for damaged 54240 buck regulator ICs on industrial, commercial, and consumer PCBs  .     WhatsApp Image 2026-11-29 at 12.32.16.jpeg</li></ul>
+<ul><li><strong>12 V and 24 V Industrial &amp;amp; Commercial Power Supplies:</strong> PLC controllers, industrial sensors, factory automation boards, and Din-rail power modules.</li><li><strong>Telecom &amp;amp; Networking Equipment:</strong> Routers, PoE auxiliary rails, GSM/GPRS fleet tracking modules, and base station sub-circuits.</li><li><strong>Security &amp;amp; Metering Systems:</strong> CCTV DVR/NVR motherboards, access control panels, alarm systems, and smart e-meters.</li><li><strong>Automotive &amp;amp; Battery-Powered Systems:</strong> 12 V / 24 V vehicle step-down adapters, GPS trackers, and lithium battery management auxiliary converters.</li><li><strong>Electronics Repair &amp;amp; Maintenance:</strong> Direct OEM replacement for damaged 54240 buck regulator ICs on industrial, commercial, and consumer PCBs  .     WhatsApp Image 2026-11-29 at 12.32.16.jpeg</li></ul>
 <h3><strong>Technician Soldering &amp;amp; Replacement Notes</strong></h3>
 <ul><li><strong>Exposed Thermal Pad:</strong> The bottom <strong>PowerPAD™</strong> is electrically connected to GND and acts as the primary heatsink for the internal MOSFET. Use a hot-air rework station with quality flux and ensure the center pad is properly wetted and soldered to the PCB ground plane.</li><li><strong>External Catch Diode:</strong> Because the TPS54240 is a <strong>non-synchronous</strong> buck converter (integrated high-side MOSFET only), always inspect the external <strong>Schottky freewheeling diode</strong> connected to the PH pin (Pin 10) and the BOOT capacitor (Pin 1) when replacing a failed IC.</li></ul>
 <h3><strong>Why Buy from ICHOUSE.LK (Sri Lanka)?</strong></h3>

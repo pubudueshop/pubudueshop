@@ -365,16 +365,16 @@
       "lastmod": "2026-11-27"
     },
     "https://ichouse.lk/sensors-special-ics/inductive-proximity-sensor-ics/ld209a-metal-proximity-detector-ic-dip8-inductive-sensing/": {
-      "hash": "2f3bb986f337631ec0ecbe66a93ab42b",
-      "lastmod": "2026-11-27"
+      "hash": "993e95ff6489bc8739a5c62e94ff9194",
+      "lastmod": "2026-12-08"
     },
     "https://ichouse.lk/voltage-regulators-power-management/pwm-controller-ics/sm7015-acdc-offline-pwm-power-switch-ic-730v-60khz-sop8/": {
       "hash": "51eda0e4fc00c850db13385051d7f506",
       "lastmod": "2026-11-27"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/icl7660scpaz-cmos-super-voltage-converter-charge-pump-ic/": {
-      "hash": "60df59e95411fc87fdc5443e075f87c0",
-      "lastmod": "2026-11-27"
+      "hash": "20a55b6292f66fb1462bafa639b0cdb5",
+      "lastmod": "2026-12-08"
     },
     "https://ichouse.lk/timers-oscillators/timer-ics/icm7555ipaz-cmos-555-timer-ic-8pin-pdip-buy-original/": {
       "hash": "1c2219c40bcad6ad1008abaaa05ba05e",
@@ -405,11 +405,11 @@
       "lastmod": "2026-11-30"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/": {
-      "hash": "53aa2ae2beea18f3a43b112183b934e1",
-      "lastmod": "2026-11-30"
+      "hash": "4e8a2f7b397d5d20e80e653a7cb64e60",
+      "lastmod": "2026-12-08"
     },
     "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/": {
-      "hash": "5aaa49ff75fe6350a79381d31934ef17",
+      "hash": "eb649747bd6a63243c281da13478f192",
       "lastmod": "2026-12-08"
     }
   }

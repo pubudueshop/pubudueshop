@@ -121,6 +121,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ichouse.lk/audio-amplifier-ics/quad-opamps-jfet-opamps/</loc>
+    <lastmod>2026-09-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/audio-amplifier-ics/predriver-amplifier-ic/</loc>
+    <lastmod>2026-09-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ichouse.lk/audio-amplifier-ics/audio-power-amplifiers/</loc>
     <lastmod>2026-11-10</lastmod>
     <priority>0.8</priority>
@@ -291,6 +301,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ichouse.lk/display-driver-ics/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/display-driver-ics/led-display-keyboard-scan-controllers/</loc>
+    <lastmod>2026-09-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/display-driver-ics/led-display-drivers/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/display-driver-ics/lcd-drivers/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/display-driver-ics/oled-display-controllers/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ichouse.lk/optocouplers-isolation-ics/</loc>
     <lastmod>2026-11-10</lastmod>
     <priority>0.8</priority>
@@ -322,26 +357,6 @@
   </url>
   <url>
     <loc>https://ichouse.lk/mosfet-igbt-driver-ics/half-full-bridge-drivers/</loc>
-    <lastmod>2026-11-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ichouse.lk/display-driver-ics/</loc>
-    <lastmod>2026-11-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ichouse.lk/display-driver-ics/led-display-drivers/</loc>
-    <lastmod>2026-11-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ichouse.lk/display-driver-ics/lcd-drivers/</loc>
-    <lastmod>2026-11-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ichouse.lk/display-driver-ics/oled-display-controllers/</loc>
     <lastmod>2026-11-10</lastmod>
     <priority>0.8</priority>
   </url>
@@ -553,6 +568,36 @@
   <url>
     <loc>https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/</loc>
     <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/voltage-regulators-power-management/pwm-controller-ics/tl494cn-pwm-controller-ic-16pin-pdip-texas-instruments/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/audio-amplifier-ics/quad-opamps-jfet-opamps/tl084cn-quad-jfetinput-operational-amplifier-ic-14pin-dip/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/audio-amplifier-ics/predriver-amplifier-ic/an7062-highvoltage-dual-audio-input-predriver-amplifier-ic/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/timers-oscillators/timer-ics/ne555p-precision-timer-ic-dip8-texas-instruments-ichouselk/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/display-driver-ics/led-display-keyboard-scan-controllers/fd650bs-led-display-driver-keyboard-scan-ic-sop16-fuda-hisi/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.9</priority>
   </url>
 </urlset>

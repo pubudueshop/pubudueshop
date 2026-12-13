@@ -288,9 +288,13 @@
                                     <input type="number" id="buy-qty" required min="1" step="1" value="10">
                                 </div>
                                 <div class="form-group">
-                                    <label for="buy-price">Unit Buy Price (Rs)</label>
-                                    <input type="number" id="buy-price" required min="0" step="0.01" placeholder="0.00">
+                                    <label for="buy-total-price">Buy Price (Rs)</label>
+                                    <input type="number" id="buy-total-price" required min="0" step="0.01" placeholder="0.00">
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="buy-unit-price">1 Pcs Buy Price (Auto Calculated - Rs)</label>
+                                <input type="text" id="buy-unit-price" readonly value="0.00" style="background: rgba(255,255,255,0.06); font-weight: 600; cursor: not-allowed;">
                             </div>
                             <div class="form-group">
                                 <label for="buy-date">Date</label>
@@ -322,6 +326,7 @@
                                         <th>Supplier</th>
                                         <th>Buy Qty</th>
                                         <th>Buy Price</th>
+                                        <th>1 Pcs Price</th>
                                         <th>Sold Qty</th>
                                         <th>Revenue</th>
                                         <th>Available Stock</th>
@@ -443,6 +448,9 @@
 
             filtered.forEach(item => {
                 const totalBuyQty = item.buyQty || 0;
+                const totalBuyPrice = typeof item.totalBuyPrice === 'number'
+                    ? item.totalBuyPrice
+                    : totalBuyQty * (item.buyPrice || 0);
                 const sellQty = item.sellQty || 0;
                 const stockLeft = Math.max(0, totalBuyQty - sellQty);
 
@@ -452,6 +460,7 @@
                     <td><strong>${item.name}</strong> <span class="category-badge badge-blue">${item.category || 'General'}</span></td>
                     <td>${item.shop || '-'}</td>
                     <td>${totalBuyQty}</td>
+                    <td>${formatCurrency(totalBuyPrice)}</td>
                     <td>${formatCurrency(item.buyPrice)}</td>
                     <td>${sellQty > 0 ? sellQty : '-'}</td>
                     <td>${formatCurrency(item.totalRevenue || 0)}</td>
@@ -474,7 +483,10 @@
             let totalInvestment = 0;
             let totalRevenue = 0;
             inventoryData.forEach(i => {
-                totalInvestment += (i.buyQty || 0) * (i.buyPrice || 0);
+                const itemInvestment = typeof i.totalBuyPrice === 'number'
+                    ? i.totalBuyPrice
+                    : (i.buyQty || 0) * (i.buyPrice || 0);
+                totalInvestment += itemInvestment;
                 totalRevenue += (i.totalRevenue || 0);
             });
 
@@ -484,6 +496,26 @@
             document.getElementById('stat-total-profit').textContent = formatCurrency(totalRevenue - (totalInvestment * 0.6));
         }
 
+        // Auto-calculate 1 Pcs Buy Price from Buy Qty and Total Buy Price
+        const buyQtyInput = document.getElementById('buy-qty');
+        const buyTotalPriceInput = document.getElementById('buy-total-price');
+        const buyUnitPriceDisplay = document.getElementById('buy-unit-price');
+
+        function calculateUnitBuyPrice() {
+            const qty = parseInt(buyQtyInput?.value, 10);
+            const total = parseFloat(buyTotalPriceInput?.value);
+            if (qty > 0 && !isNaN(total) && total >= 0) {
+                const unitPrice = total / qty;
+                const hasSubCent = Math.abs(unitPrice * 100 - Math.round(unitPrice * 100)) > 1e-6;
+                buyUnitPriceDisplay.value = hasSubCent ? unitPrice.toFixed(4) : unitPrice.toFixed(2);
+            } else {
+                buyUnitPriceDisplay.value = '0.00';
+            }
+        }
+
+        buyQtyInput?.addEventListener('input', calculateUnitBuyPrice);
+        buyTotalPriceInput?.addEventListener('input', calculateUnitBuyPrice);
+
         // Add Item Form
         const addForm = document.getElementById('add-item-form');
         if (addForm) {
@@ -492,22 +524,28 @@
                 const name = document.getElementById('item-name').value.trim();
                 const shop = document.getElementById('buy-shop').value.trim();
                 const category = document.getElementById('item-category').value;
-                const buyQty = parseInt(document.getElementById('buy-qty').value, 10);
-                const buyPrice = parseFloat(document.getElementById('buy-price').value);
+                const buyQty = parseInt(buyQtyInput.value, 10);
+                const totalBuyPrice = parseFloat(buyTotalPriceInput.value);
+                if (!buyQty || buyQty <= 0 || isNaN(totalBuyPrice) || totalBuyPrice < 0) {
+                    alert("Please enter a valid Buy Qty and Buy Price.");
+                    return;
+                }
+                const buyPrice = Math.round((totalBuyPrice / buyQty) * 10000) / 10000;
                 const date = document.getElementById('buy-date').value || new Date().toISOString().split('T')[0];
 
                 try {
                     await addDoc(collection(db, "inventory"), {
-                        name, shop, category, buyQty, buyPrice,
+                        name, shop, category, buyQty, buyPrice, totalBuyPrice,
                         sellQty: 0, totalRevenue: 0,
                         status: 'in_stock',
                         date,
-                        batches: [{ shop, buyQty, buyPrice, date }],
+                        batches: [{ shop, buyQty, buyPrice, totalBuyPrice, date }],
                         sales: [],
                         timestamp: new Date().toISOString()
                     });
                     addForm.reset();
                     document.getElementById('buy-date').valueAsDate = new Date();
+                    calculateUnitBuyPrice();
                 } catch (err) {
                     alert("Error adding item: " + err.message);
                 }

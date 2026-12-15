@@ -282,6 +282,11 @@
                                     <option value="Other">Other</option>
                                 </select>
                             </div>
+                            <div class="form-group">
+                                <label for="storage-location">Storage Location (Optional)</label>
+                                <input type="text" id="storage-location" list="storage-location-list" placeholder="e.g. Box 1, Box 2, A2" autocomplete="off">
+                                <datalist id="storage-location-list"></datalist>
+                            </div>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="buy-qty">Buy Qty</label>
@@ -313,7 +318,7 @@
                             <div class="filter-controls-container">
                                 <div class="search-box-wrapper">
                                     <i class="fa-solid fa-magnifying-glass"></i>
-                                    <input type="text" id="search-input" placeholder="Search item, category, supplier...">
+                                    <input type="text" id="search-input" placeholder="Search item, location (Box 1, A2), category, supplier...">
                                 </div>
                             </div>
                         </div>
@@ -433,6 +438,7 @@
                 if (!searchVal) return true;
                 return (i.name || '').toLowerCase().includes(searchVal) ||
                        (i.category || '').toLowerCase().includes(searchVal) ||
+                       (i.storageLocation || '').toLowerCase().includes(searchVal) ||
                        (i.shop || '').toLowerCase().includes(searchVal);
             });
 
@@ -455,9 +461,12 @@
                 const stockLeft = Math.max(0, totalBuyQty - sellQty);
 
                 const tr = document.createElement('tr');
+                const locBadge = item.storageLocation
+                    ? ` <span class="category-badge badge-blue" title="Storage Location">${item.storageLocation}</span>`
+                    : '';
                 tr.innerHTML = `
                     <td>${item.date || '-'}</td>
-                    <td><strong>${item.name}</strong> <span class="category-badge badge-blue">${item.category || 'General'}</span></td>
+                    <td><strong>${item.name}</strong> <span class="category-badge badge-blue">${item.category || 'General'}</span>${locBadge}</td>
                     <td>${item.shop || '-'}</td>
                     <td>${totalBuyQty}</td>
                     <td>${formatCurrency(totalBuyPrice)}</td>
@@ -524,6 +533,7 @@
                 const name = document.getElementById('item-name').value.trim();
                 const shop = document.getElementById('buy-shop').value.trim();
                 const category = document.getElementById('item-category').value;
+                const storageLocation = (document.getElementById('storage-location')?.value || '').trim();
                 const buyQty = parseInt(buyQtyInput.value, 10);
                 const totalBuyPrice = parseFloat(buyTotalPriceInput.value);
                 if (!buyQty || buyQty <= 0 || isNaN(totalBuyPrice) || totalBuyPrice < 0) {
@@ -535,7 +545,7 @@
 
                 try {
                     await addDoc(collection(db, "inventory"), {
-                        name, shop, category, buyQty, buyPrice, totalBuyPrice,
+                        name, shop, category, storageLocation, buyQty, buyPrice, totalBuyPrice,
                         sellQty: 0, totalRevenue: 0,
                         status: 'in_stock',
                         date,

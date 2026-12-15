@@ -68,22 +68,6 @@
       "hash": "65dbfa85a2ce63c505d940dfc2184de6",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/memory-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/memory-ics/eeprom/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/memory-ics/flash-memory/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/memory-ics/sram-dram/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/microcontrollers-processors/": {
       "hash": "",
       "lastmod": "2026-11-10"
@@ -92,55 +76,7 @@
       "hash": "",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/microcontrollers-processors/8051-zilog-other-mcus/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/protection-supervisor-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/protection-supervisor-ics/reset-supervisor-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/protection-supervisor-ics/battery-protection-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/protection-supervisor-ics/overvoltage-surge-protection/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/sensors-special-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/sensors-special-ics/temperature-sensors/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/sensors-special-ics/current-voltage-sensors/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/sensors-special-ics/adc-dac-converters/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/sensors-special-ics/hall-effect-sensors/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/optocouplers-isolation-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/optocouplers-isolation-ics/optocouplers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/optocouplers-isolation-ics/digital-isolators/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
@@ -148,19 +84,7 @@
       "hash": "",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/motor-drivers-power-control/dc-motor-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/motor-drivers-power-control/stepper-motor-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/motor-drivers-power-control/gate-drivers-igbt-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/motor-drivers-power-control/ipm-power-control-modules/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
@@ -172,35 +96,11 @@
       "hash": "",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/logic-gates-digital-ics/74hc-74ls-series/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/logic-gates-digital-ics/cd4000-cmos-series/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/logic-gates-digital-ics/flipflops-counters/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/interface-communication-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/interface-communication-ics/rs232-rs485/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/interface-communication-ics/can-bus/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/interface-communication-ics/usb-interface/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/interface-communication-ics/ethernet-network-ics/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
@@ -232,59 +132,11 @@
       "hash": "",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/timers-oscillators/clock-ics-pulse-generators/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/rf-wireless-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/rf-wireless-ics/wifi-bluetooth/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/rf-wireless-ics/rf-transceiver-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/rf-wireless-ics/fm-radio-receiver-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/display-driver-ics/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
-    "https://ichouse.lk/display-driver-ics/led-display-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/display-driver-ics/lcd-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/display-driver-ics/oled-display-controllers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
     "https://ichouse.lk/audio-amplifier-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/audio-amplifier-ics/audio-power-amplifiers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/audio-amplifier-ics/class-d-amplifiers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/audio-amplifier-ics/audio-preamplifiers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/audio-amplifier-ics/audio-processing-codecs/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
@@ -297,30 +149,6 @@
       "lastmod": "2026-11-10"
     },
     "https://ichouse.lk/linear-analog-ics/operational-amplifiers-opamps/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/linear-analog-ics/comparators/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/linear-analog-ics/instrumentation-amplifiers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/mosfet-igbt-driver-ics/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/mosfet-igbt-driver-ics/mosfet-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/mosfet-igbt-driver-ics/igbt-drivers/": {
-      "hash": "",
-      "lastmod": "2026-11-10"
-    },
-    "https://ichouse.lk/mosfet-igbt-driver-ics/half-full-bridge-drivers/": {
       "hash": "",
       "lastmod": "2026-11-10"
     },
@@ -357,8 +185,8 @@
       "lastmod": "2026-12-08"
     },
     "https://ichouse.lk/logic-gates-digital-ics/cd4000-cmos-series/cd4047be-ic-texas-instruments-cmos-lowpower-monostable/": {
-      "hash": "33942eb844070b30ea002519bc7bcfb4",
-      "lastmod": "2026-11-27"
+      "hash": "055d24055cceefba1145d63534a1131b",
+      "lastmod": "2026-12-15"
     },
     "https://ichouse.lk/interface-communication-ics/analog-switches-crosspoint-switches/mt8816ae-8x16-analog-crosspoint-switch-array-ic-40pin-pdip/": {
       "hash": "62e4aede5fcb92764e87ccfeb7342aa8",

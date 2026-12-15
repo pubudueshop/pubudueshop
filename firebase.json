@@ -1045,6 +1045,76 @@
                 "source": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck-dcdc-converter-ic-sop8/",
                 "destination": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/",
                 "type": 301
+            },
+            {
+                "source": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip-8-alarm-tone-generator-ic-for-security-systems",
+                "destination": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip8-alarm-tone/",
+                "type": 301
+            },
+            {
+                "source": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip-8-alarm-tone-generator-ic-for-security-systems/",
+                "destination": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip8-alarm-tone/",
+                "type": 301
+            },
+            {
+                "source": "/linear-analog-ics/operational-amplifiers-op-amps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip-14-package-sri-lanka",
+                "destination": "/linear-analog-ics/operational-amplifiers-opamps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip14/",
+                "type": 301
+            },
+            {
+                "source": "/linear-analog-ics/operational-amplifiers-op-amps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip-14-package-sri-lanka/",
+                "destination": "/linear-analog-ics/operational-amplifiers-opamps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip14/",
+                "type": 301
+            },
+            {
+                "source": "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop-24-microstepping-controller",
+                "destination": "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop24/",
+                "type": 301
+            },
+            {
+                "source": "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop-24-microstepping-controller/",
+                "destination": "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop24/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithium-ion-battery-charger-controller-ic-28-pin-qsop",
+                "destination": "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithiumion-battery-charger-controller-ic-28pin/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithium-ion-battery-charger-controller-ic-28-pin-qsop/",
+                "destination": "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithiumion-battery-charger-controller-ic-28pin/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot-23-6-ldo-voltage-regulator-ic-200ma-adjustable-125v-5v-sri-lanka",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot236-ldo-voltage-regulator-ic-200ma/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot-23-6-ldo-voltage-regulator-ic-200ma-adjustable-125v-5v-sri-lanka/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot236-ldo-voltage-regulator-ic-200ma/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka-high-quality-dip-8",
+                "destination": "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka-high-quality-dip-8/",
+                "destination": "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip-16-smps-power-supply-control-ic-sri-lanka",
+                "destination": "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip16-smps-power-supply-control/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip-16-smps-power-supply-control-ic-sri-lanka/",
+                "destination": "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip16-smps-power-supply-control/",
+                "type": 301
             }
         ]
     },

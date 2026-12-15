@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
     <title>Redirecting... | IC House</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
@@ -55,9 +56,35 @@
         const urlParams = new URLSearchParams(window.location.search);
         const queryId = urlParams.get('product');
 
-        // Case 0.1: Remove "/category" prefix automatically if URL starts with it
-        if (path.startsWith('/category/')) {
-            window.location.replace(path.replace(/^\/category/, ''));
+        const legacyCategoryMap = {
+            '/category/microcontrollers': '/microcontrollers-processors/',
+            '/category/microcontrollers/arduino-compatible': '/microcontrollers-processors/arduino-avr-pic-arm-esp/',
+            '/category/microcontrollers/stm32-boards': '/microcontrollers-processors/arduino-avr-pic-arm-esp/',
+            '/category/microcontrollers/esp32-series': '/rf-wireless-ics/',
+            '/category/microcontrollers/esp8266-series': '/rf-wireless-ics/',
+            '/category/microcontrollers/raspberry-pi': '/microcontrollers-processors/',
+            '/category/sensors': '/sensors-special-ics/',
+            '/category/power-volt': '/voltage-regulators-power-management/',
+            '/category/modules/motor-drivers': '/motor-drivers-power-control/',
+            '/category/modules': '/',
+            '/category/passive-components': '/',
+            '/audio-amplifier': '/audio-amplifier-ics/',
+            '/bms': '/protection-supervisor-ics/',
+            '/cable': '/',
+            '/modules': '/',
+            '/passive-components': '/',
+            '/power-volt': '/voltage-regulators-power-management/',
+            '/sensors': '/sensors-special-ics/',
+            '/microcontrollers': '/microcontrollers-processors/'
+        };
+
+        // Case 0.1: Legacy /category/* and removed non-IC top-level sections
+        if (legacyCategoryMap[cleanPath]) {
+            window.location.replace(legacyCategoryMap[cleanPath]);
+        }
+        else if (path.startsWith('/category/')) {
+            const matchedPrefix = Object.keys(legacyCategoryMap).find(k => k.startsWith('/category/') && cleanPath.startsWith(k + '/'));
+            window.location.replace(matchedPrefix ? legacyCategoryMap[matchedPrefix] : '/');
         }
         // Case 0.2: Explicit redirect map for old URLs that don't match standard truncation rules
         else {
@@ -260,7 +287,21 @@
           "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck-dcdc": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/",
           "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck-dcdc/": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/",
           "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck-dcdc-converter-ic-sop8": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/",
-          "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck-dcdc-converter-ic-sop8/": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/"
+          "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck-dcdc-converter-ic-sop8/": "/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/",
+          "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip-8-alarm-tone-generator-ic-for-security-systems": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip8-alarm-tone/",
+          "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip-8-alarm-tone-generator-ic-for-security-systems/": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip8-alarm-tone/",
+          "/linear-analog-ics/operational-amplifiers-op-amps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip-14-package-sri-lanka": "/linear-analog-ics/operational-amplifiers-opamps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip14/",
+          "/linear-analog-ics/operational-amplifiers-op-amps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip-14-package-sri-lanka/": "/linear-analog-ics/operational-amplifiers-opamps/tl064cn-quad-jfet-operational-amplifier-ic-original-dip14/",
+          "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop-24-microstepping-controller": "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop24/",
+          "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop-24-microstepping-controller/": "/motor-drivers-power-control/stepper-motor-drivers/a3983slpt-stepper-motor-driver-ic-allegro-original-tssop24/",
+          "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithium-ion-battery-charger-controller-ic-28-pin-qsop": "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithiumion-battery-charger-controller-ic-28pin/",
+          "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithium-ion-battery-charger-controller-ic-28-pin-qsop/": "/voltage-regulators-power-management/battery-charger-management-ics/max1737eei-lithiumion-battery-charger-controller-ic-28pin/",
+          "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot-23-6-ldo-voltage-regulator-ic-200ma-adjustable-125v-5v-sri-lanka": "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot236-ldo-voltage-regulator-ic-200ma/",
+          "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot-23-6-ldo-voltage-regulator-ic-200ma-adjustable-125v-5v-sri-lanka/": "/voltage-regulators-power-management/linear-voltage-regulators/max8880eutt-aahr-sot236-ldo-voltage-regulator-ic-200ma/",
+          "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka-high-quality-dip-8": "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka/",
+          "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka-high-quality-dip-8/": "/voltage-regulators-power-management/pwm-controller-ics/uc3843an-pwm-controller-ic-smps-power-supply-ic-sri-lanka/",
+          "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip-16-smps-power-supply-control-ic-sri-lanka": "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip16-smps-power-supply-control/",
+          "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip-16-smps-power-supply-control-ic-sri-lanka/": "/voltage-regulators-power-management/pwm-controller-ics/uc3846n-pwm-controller-ic-dip16-smps-power-supply-control/"
             };
             // END_REDIRECT_MAP
 

@@ -1011,23 +1011,25 @@ function generateHtmlSitemap(productList, categoryMap) {
     console.log("✅ HTML sitemap (sitemap.html) saved!");
 }
 
-function generateRedirectStubs(redirectMap) {
-    console.log("🛠️ Generating physical 301/refresh redirect stub files for GitHub Pages...");
+function generateRedirectStubs(redirectMap, livePaths = new Set()) {
+    console.log("🛠️ Generating physical redirect stub files for GitHub Pages...");
     let count = 0;
     
     Object.entries(redirectMap).forEach(([oldPath, newPath]) => {
         const cleanOld = oldPath.replace(/^\//, '').replace(/\/$/, '');
         if (!cleanOld) return;
         
+        // Never overwrite an active canonical product or category page
+        if (livePaths.has(cleanOld)) {
+            return;
+        }
+        
         const targetDir = cleanOld;
         const targetFile = path.join(targetDir, 'index.html');
-        
-        // Don't overwrite actual substantive content
-        if (fs.existsSync(targetFile)) {
-            const existing = fs.readFileSync(targetFile, 'utf8');
-            if (!existing.includes('http-equiv="refresh"')) {
-                return;
-            }
+
+        // Skip creating brand-new deep stub paths that exceed Windows MAX_PATH safely (404.html still redirects them)
+        if (!fs.existsSync(targetFile) && cleanOld.length > 150) {
+            return;
         }
         
         fs.mkdirSync(targetDir, { recursive: true });
@@ -1041,7 +1043,7 @@ function generateRedirectStubs(redirectMap) {
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content="0; url=${fullNewPath}">
     <link rel="canonical" href="${canonicalUrl}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, follow">
     <title>Redirecting... | IC House</title>
     <script>window.location.replace("${fullNewPath}");</script>
 </head>
@@ -1169,7 +1171,43 @@ function getOldLongSlug(title) {
     return s;
 }
 
-function updateRedirects(products) {
+function collectStaleProductRedirects(livePathById, livePaths, redirectMap) {
+    const ignoredRoots = new Set(['.git', '.github', '.vscode', 'assets', 'backend', 'category', 'ic']);
+    const scanDir = (dir) => {
+        if (!fs.existsSync(dir)) return;
+        const entries = fs.readdirSync(dir, { withFileTypes: true });
+        for (const entry of entries) {
+            if (!entry.isDirectory()) continue;
+            if (dir === '.' && ignoredRoots.has(entry.name)) continue;
+            const fullDir = dir === '.' ? entry.name : path.join(dir, entry.name);
+            const indexFile = path.join(fullDir, 'index.html');
+            if (fs.existsSync(indexFile)) {
+                const relPosix = fullDir.split(path.sep).join('/');
+                if (!livePaths.has(relPosix)) {
+                    const html = fs.readFileSync(indexFile, 'utf8');
+                    if (!html.includes('http-equiv="refresh"')) {
+                        const m = html.match(/data-product-id="([^"]+)"/);
+                        if (m && livePathById[m[1]]) {
+                            const newPath = livePathById[m[1]];
+                            redirectMap[`/${relPosix}`] = newPath;
+                            redirectMap[`/${relPosix}/`] = newPath;
+                        }
+                    } else if (!redirectMap[`/${relPosix}`]) {
+                        const rm = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/);
+                        if (rm && rm[1] && rm[1] !== `/${relPosix}/`) {
+                            redirectMap[`/${relPosix}`] = rm[1];
+                            redirectMap[`/${relPosix}/`] = rm[1];
+                        }
+                    }
+                }
+            }
+            scanDir(fullDir);
+        }
+    };
+    scanDir('.');
+}
+
+function updateRedirects(products, livePaths = new Set(), livePathById = {}) {
     console.log("🔄 Generating dynamic product URL redirects...");
     const redirectMap = {};
     const redirectsList = [];
@@ -1228,6 +1266,14 @@ function updateRedirects(products) {
         });
     });
 
+    // Catch any remaining legacy non-refresh product pages on disk and map them to their live URL
+    collectStaleProductRedirects(livePathById, livePaths, redirectMap);
+    Object.entries(redirectMap).forEach(([oldP, newPath]) => {
+        if (!redirectsList.some(r => r.source === oldP)) {
+            redirectsList.push({ source: oldP, destination: newPath, type: 301 });
+        }
+    });
+
     console.log(`📊 Generated ${redirectsList.length} redirect rules for ${products.length} products.`);
 
     // 1. Write to firebase.json
@@ -1277,8 +1323,8 @@ function updateRedirects(products) {
         console.error("❌ Error injecting redirectMap into 404.html:", err.message);
     }
 
-    // 3. Generate physical 301/meta-refresh HTML stubs for GitHub Pages
-    generateRedirectStubs(redirectMap);
+    // 3. Generate physical meta-refresh HTML stubs for GitHub Pages
+    generateRedirectStubs(redirectMap, livePaths);
 }
 
 async function run() {
@@ -1288,6 +1334,8 @@ async function run() {
 
         const manifest = loadManifest();
         const changedUrls = [];
+        const livePaths = new Set();
+        const livePathById = {};
 
         const baseHtml = fs.readFileSync('index.html', 'utf8');
         const generatedBaseHtml = baseHtml
@@ -1305,7 +1353,10 @@ async function run() {
             const subCatSlug = p.subCategory ? createSEOSlug(p.subCategory) : '';
             
             const pUrl = subCatSlug ? `${SITE_URL}${mainCatSlug}/${subCatSlug}/${slug}/` : `${SITE_URL}${mainCatSlug}/${slug}/`;
+            const pRelPosix = subCatSlug ? `${mainCatSlug}/${subCatSlug}/${slug}` : `${mainCatSlug}/${slug}`;
             const pDir = subCatSlug ? path.join(mainCatSlug, subCatSlug, slug) : path.join(mainCatSlug, slug);
+            livePaths.add(pRelPosix);
+            livePathById[p.id] = `/${pRelPosix}/`;
             
             fs.mkdirSync(pDir, { recursive: true });
 
@@ -1545,12 +1596,19 @@ async function run() {
             }
         };
 
+        const populatedMainCats = [];
         Object.keys(categoryMap).forEach(cat => {
             const catSlug = createSEOSlug(cat);
             const catUrl = `${SITE_URL}${catSlug}/`;
             const catDir = catSlug;
             fs.mkdirSync(catDir, { recursive: true });
-            urls.push(catUrl);
+            livePaths.add(catSlug);
+
+            const catCount = products.filter(p => p.mainCategory === cat).length;
+            if (catCount > 0) {
+                urls.push(catUrl);
+                populatedMainCats.push(cat);
+            }
 
             let catPage = generatedBaseHtml;
             const mappedSEO = categorySEOMap[cat] || {
@@ -1562,6 +1620,9 @@ async function run() {
             catPage = catPage.replace(/<title>.*?<\/title>/s, `<title>${catSeoTitle}</title>`);
             catPage = catPage.replace(/<meta name="description"\s+content=".*?"/s, `<meta name="description" content="${catSeoDesc}"`);
             catPage = catPage.replace(/<link rel="canonical" href=".*?"/s, `<link rel="canonical" href="${catUrl}"`);
+            if (catCount === 0) {
+                catPage = catPage.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+            }
             catPage = fixLinks(catPage);
             catPage = catPage.replace('<body', `<body data-category="${cat}"`);
 
@@ -1575,7 +1636,12 @@ async function run() {
                 const subUrl = `${catUrl}${subSlug}/`;
                 const subDir = path.join(catDir, subSlug);
                 fs.mkdirSync(subDir, { recursive: true });
-                urls.push(subUrl);
+                livePaths.add(`${catSlug}/${subSlug}`);
+
+                const subCount = products.filter(p => p.mainCategory === cat && p.subCategory === sub).length;
+                if (subCount > 0) {
+                    urls.push(subUrl);
+                }
 
                 let subPage = generatedBaseHtml;
                 const subSeoTitle = `${sub} (${cat}) in Sri Lanka | IC House`;
@@ -1583,6 +1649,9 @@ async function run() {
                 subPage = subPage.replace(/<title>.*?<\/title>/s, `<title>${subSeoTitle}</title>`);
                 subPage = subPage.replace(/<meta name="description"\s+content=".*?"/s, `<meta name="description" content="${subSeoDesc}"`);
                 subPage = subPage.replace(/<link rel="canonical" href=".*?"/s, `<link rel="canonical" href="${subUrl}"`);
+                if (subCount === 0) {
+                    subPage = subPage.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+                }
                 subPage = fixLinks(subPage);
                 subPage = subPage.replace('<body', `<body data-category="${cat}" data-subcategory="${sub}"`);
 
@@ -1593,12 +1662,30 @@ async function run() {
             });
         });
 
-        // Update index.html with static category links (styled and visible)
-        const staticLinksHtml = Object.keys(categoryMap).map(cat => `<a href="/${createSEOSlug(cat)}/" style="color:#94a3b8;text-decoration:none;">${cat}</a>`).join('\n');
+        // Update index.html with static category links (only populated categories to avoid crawling empty pages)
+        const staticLinksHtml = populatedMainCats.map(cat => `<a href="/${createSEOSlug(cat)}/" style="color:#94a3b8;text-decoration:none;">${cat}</a>`).join('\n');
         let newIndexHtml = baseHtml.replace(/<div id="seo-category-links"[^>]*>[\s\S]*?<\/div>/, `<div id="seo-category-links" style="display:flex;flex-wrap:wrap;gap:0.4rem 0.8rem;font-size:0.82rem;">\n${staticLinksHtml}\n</div>`);
         fs.writeFileSync('index.html', newIndexHtml);
 
-        updateRedirects(products);
+        // Prune removed/empty URLs from manifest while keeping active product lastmod dates
+        const activeManifestUrls = new Set([
+            SITE_URL,
+            ...['delivery.html', 'faq.html', 'payment.html', 'privacy.html', 'return.html', 'terms.html', 'request-parts.html', 'sitemap.html'].map(p => `${SITE_URL}${p}`),
+            ...urls,
+            ...products.filter(p => p.id && p.title).map(p => {
+                const s = createSEOSlug(p.title);
+                const mc = createSEOSlug(p.mainCategory || 'General');
+                const sc = p.subCategory ? createSEOSlug(p.subCategory) : '';
+                return sc ? `${SITE_URL}${mc}/${sc}/${s}/` : `${SITE_URL}${mc}/${s}/`;
+            })
+        ]);
+        Object.keys(manifest.urls).forEach(u => {
+            if (!activeManifestUrls.has(u)) {
+                delete manifest.urls[u];
+            }
+        });
+
+        updateRedirects(products, livePaths, livePathById);
         generateHtmlSitemap(products, categoryMap);
         generateSitemap(products, urls, manifest);
         saveManifest(manifest);

@@ -185,8 +185,8 @@
       "lastmod": "2026-12-08"
     },
     "https://ichouse.lk/logic-gates-digital-ics/cd4000-cmos-series/cd4047be-ic-texas-instruments-cmos-lowpower-monostable/": {
-      "hash": "33942eb844070b30ea002519bc7bcfb4",
-      "lastmod": "2026-12-15"
+      "hash": "aa2756e3150021456e00bf2823fe5c6c",
+      "lastmod": "2026-12-16"
     },
     "https://ichouse.lk/interface-communication-ics/analog-switches-crosspoint-switches/mt8816ae-8x16-analog-crosspoint-switch-array-ic-40pin-pdip/": {
       "hash": "62e4aede5fcb92764e87ccfeb7342aa8",
@@ -233,8 +233,8 @@
       "lastmod": "2026-12-11"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/tps54240-tps54240dgq-35v42v-25a-stepdown-dcdc-buck/": {
-      "hash": "cb193c6a57308de0acfa7ba869514bcb",
-      "lastmod": "2026-12-15"
+      "hash": "53aa2ae2beea18f3a43b112183b934e1",
+      "lastmod": "2026-12-16"
     },
     "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/attiny24v10ssu-8bit-avr-microcontroller-2kb-flash-10mhz/": {
       "hash": "eb649747bd6a63243c281da13478f192",
@@ -257,12 +257,12 @@
       "lastmod": "2026-12-11"
     },
     "https://ichouse.lk/display-driver-ics/led-display-keyboard-scan-controllers/fd650bs-led-display-driver-keyboard-scan-ic-sop16-fuda-hisi/": {
-      "hash": "762c1ee38b29f9e85a6c6a136fbaa690",
-      "lastmod": "2026-12-15"
+      "hash": "dd7edf4c41fb9889f872e0f97ccda623",
+      "lastmod": "2026-12-16"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/": {
-      "hash": "85f4e912ee98e32588f5dd16991f6ab8",
-      "lastmod": "2026-12-15"
+      "hash": "e37b5b8ffeeecc12bfbba6831741dd19",
+      "lastmod": "2026-12-16"
     }
   }
 }

@@ -257,12 +257,36 @@
       "lastmod": "2026-12-11"
     },
     "https://ichouse.lk/display-driver-ics/led-display-keyboard-scan-controllers/fd650bs-led-display-driver-keyboard-scan-ic-sop16-fuda-hisi/": {
-      "hash": "d405395bf109b42a311d702d96508003",
+      "hash": "3208e666838299fada8a4e76c8973e2c",
       "lastmod": "2026-12-17"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/ns6312-4v30v-input-24a-output-synchronous-stepdown-buck/": {
       "hash": "e37b5b8ffeeecc12bfbba6831741dd19",
       "lastmod": "2026-12-16"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/": {
+      "hash": "85bba1b121dd665f82cdc5341d4c6420",
+      "lastmod": "2026-12-17"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/": {
+      "hash": "6d8b5f0d5eb96a3a862217abda0e46ff",
+      "lastmod": "2026-12-17"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas/": {
+      "hash": "42bd427c63cf038d8737f00bd2a71372",
+      "lastmod": "2026-12-17"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator/": {
+      "hash": "38bdebf6ba8f54fc2bc1ba16ea5fb9a3",
+      "lastmod": "2026-12-17"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/": {
+      "hash": "4643cc42c108eb6fa1a0ce99f917a76a",
+      "lastmod": "2026-12-17"
+    },
+    "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator/": {
+      "hash": "06ca6e03851658513303b7c4c42c97e2",
+      "lastmod": "2026-12-17"
     }
   }
 }

@@ -1047,6 +1047,156 @@
                 "type": 301
             },
             {
+                "source": "/products/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-t-1797476735382",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-t-1797476735382/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas-instr",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas-instr/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas-instruments-sot235",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas-instruments-sot235/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77050dbvr-5v-low-dropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-d-1797477085228",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-d-1797477085228/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout-vol",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout-vol/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout-voltage-regulator-ic-sot235",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout-voltage-regulator-ic-sot235/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77033dbvr-pcxi-texas-instruments-33v-50ma-low-dropout/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-1797477715902",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-1797477715902/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas-instruments-sot235-pcwi",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas-instruments-sot235-pcwi/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77030dbvr-30v-50ma-lowdropout-voltage-regulator-ic-texas/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-1797478229110",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-1797478229110/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator-ic-sot235-texas-instruments",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator-ic-sot235-texas-instruments/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77025dbvr-pcti-25v-50ma-lowdropout-ldo-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-5-1797478629023",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-5-1797478629023/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma-sot235",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma-sot235/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma-sot235-texas-instruments",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma-sot235-texas-instruments/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77001dbvr-adjustable-ldo-voltage-regulator-ic-50ma/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-1797479032726",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/products/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-1797479032726/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator-ic-sot235-texas-instruments",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator/",
+                "type": 301
+            },
+            {
+                "source": "/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator-ic-sot235-texas-instruments/",
+                "destination": "/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator/",
+                "type": 301
+            },
+            {
                 "source": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip-8-alarm-tone-generator-ic-for-security-systems",
                 "destination": "/audio-amplifier-ics/sound-generator-melody-generator-ics/um3561a-siren-sound-generator-ic-original-dip8-alarm-tone/",
                 "type": 301

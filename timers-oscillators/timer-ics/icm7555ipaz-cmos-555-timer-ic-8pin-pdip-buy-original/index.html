@@ -404,20 +404,20 @@
                     <table class="w-full text-left">
                         <tbody>
             <tr class="bg-white">
-                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Model</td>
-                <td class="px-4 py-3 text-sm text-gray-600 border-b">ICM7555IPAZ</td>
-            </tr>
-            <tr class="bg-gray-50">
-                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Category</td>
-                <td class="px-4 py-3 text-sm text-gray-600 border-b">Timer ICs</td>
-            </tr>
-            <tr class="bg-white">
                 <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Condition</td>
                 <td class="px-4 py-3 text-sm text-gray-600 border-b">Brand new</td>
             </tr>
             <tr class="bg-gray-50">
+                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Model</td>
+                <td class="px-4 py-3 text-sm text-gray-600 border-b">ICM7555IPAZ</td>
+            </tr>
+            <tr class="bg-white">
                 <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Brand</td>
                 <td class="px-4 py-3 text-sm text-gray-600 border-b">Generic</td>
+            </tr>
+            <tr class="bg-gray-50">
+                <td class="px-4 py-3 text-sm font-semibold text-gray-700 border-b">Category</td>
+                <td class="px-4 py-3 text-sm text-gray-600 border-b">Timer ICs</td>
             </tr></tbody>
                     </table>
                 </div>
@@ -452,9 +452,7 @@
 <h2>Pinout Configuration (8-Pin PDIP – Top View)</h2>
 <div class="table-responsive"><table class="spec-table"><thead><tr><th>Pin No.</th><th>Pin Name</th><th>Function Description</th></tr></thead><tbody><tr><td>1</td><td>GND</td><td>Ground reference connection (0 V)</td></tr><tr><td>2</td><td>TRIGGER</td><td>Falling-edge trigger input; sets output HIGH when voltage falls below frac13 V<sub>DD</sub></td></tr><tr><td>3</td><td>OUTPUT</td><td>Push-pull CMOS output stage capable of sourcing and sinking current to drive TTL/CMOS loads</td></tr><tr><td>4</td><td>RESET</td><td>Active-LOW reset input; forces output LOW and turns ON discharge switch when pulled below reset threshold (dominates all other inputs)</td></tr><tr><td>5</td><td>CONTROL VOLTAGE</td><td>Direct access to the frac23 V<sub>DD</sub> internal resistor divider point; allows external modulation of threshold levels (decoupling capacitor optional)</td></tr><tr><td>6</td><td>THRESHOLD</td><td>Comparator input; resets output LOW and turns ON discharge switch when voltage exceeds frac23 V<sub>DD</sub> (provided Trigger is above frac13 V<sub>DD</sub>)</td></tr><tr><td>7</td><td>DISCHARGE</td><td>Open-drain N-channel discharge transistor output used to discharge the external timing capacitor between cycles</td></tr><tr><td>8</td><td>V<sub>DD</sub></td><td>Positive supply voltage input (+2.0 V to +18.0 V DC)</td></tr></tbody></table></div>
 <h2>Common Applications &amp;amp; Repair Use Cases</h2>
-<ul><li><strong>Precision Monostable (One-Shot) Timers:</strong> Accurate pulse stretching, switch debouncing, and time-delay relays from microseconds to hours.</li></ul>
-<p>��� <strong>Astable Oscillators &amp;amp; Clock Generators:</strong> Stable square-wave generation with adjustable frequency and duty cycle up to 1 MHz.</p>
-<ul><li><strong>Pulse Width Modulation (PWM) &amp;amp; Pulse Position Modulation (PPM):</strong> Motor speed controllers, LED dimmers, and servo signal generators.</li><li><strong>Battery-Powered &amp;amp; Portable Instruments:</strong> Ideal replacement where a standard NE555 draws too much quiescent current (60 µA vs. several milliamps).</li><li><strong>Industrial Control &amp;amp; Appliance Repair:</strong> Direct spare part for timer boards, UPS/inverter control modules, medical instrumentation, and laboratory test equipment.</li><li><strong>Breadboard Prototyping &amp;amp; Engineering Education:</strong> Easy-to-solder <strong>8-DIP through-hole</strong> package ideal for university electronics labs and DIY projects across Sri Lanka.</li></ul>
+<ul><li><strong>Precision Monostable (One-Shot) Timers:</strong> Accurate pulse stretching, switch debouncing, and time-delay relays from microseconds to hours.</li><li><strong>Astable Oscillators &amp;amp; Clock Generators:</strong> Stable square-wave generation with adjustable frequency and duty cycle up to 1 MHz.</li><li><strong>Pulse Width Modulation (PWM) &amp;amp; Pulse Position Modulation (PPM):</strong> Motor speed controllers, LED dimmers, and servo signal generators.</li><li><strong>Battery-Powered &amp;amp; Portable Instruments:</strong> Ideal replacement where a standard NE555 draws too much quiescent current (60 µA vs. several milliamps).</li><li><strong>Industrial Control &amp;amp; Appliance Repair:</strong> Direct spare part for timer boards, UPS/inverter control modules, medical instrumentation, and laboratory test equipment.</li><li><strong>Breadboard Prototyping &amp;amp; Engineering Education:</strong> Easy-to-solder <strong>8-DIP through-hole</strong> package ideal for university electronics labs and DIY projects across Sri Lanka.</li></ul>
 <h2>Important Technician &amp;amp; Replacement Notes</h2>
 <ol><li><strong>Direct NE555 / TLC555 Upgrade:</strong> The <strong>ICM7555IPAZ</strong> is pin-compatible with standard 8-pin <strong>NE555</strong> , <strong>LM555</strong> , <strong>SE555</strong> , and <strong>TLC555</strong> timers. However, note that while a bipolar NE555 can sink/source up to ~200 mA directly (e. g., to drive a heavy relay coil without a driver transistor), the CMOS <strong>ICM7555IPAZ</strong> is optimized for low power and logic/MOSFET driving (output sink/source ratings are specified in the tens of milliamps). Always check load current if replacing a bipolar 555 that directly drives a high-current coil.</li><li><strong>Multiple-Supply Systems:</strong> Per Renesas datasheet guidelines, in circuits using multiple power rails, the V<sub>DD</sub> supply to the ICM7555IPAZ should be powered on first before applying external input signals to prevent latch-up.</li><li><strong>Soldering Precaution:</strong> As a Pb-free PDIP through-hole package, it is designed for standard wave soldering or temperature-controlled manual soldering irons—do not subject PDIP packages to SMD reflow oven profiles.</li></ol>
 <h2>Why Buy ICM7555IPAZ from ICHOUSE.LK in Sri Lanka?</h2>

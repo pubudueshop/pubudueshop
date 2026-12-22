@@ -201,8 +201,8 @@
       "lastmod": "2026-12-21"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/icl7660scpaz-cmos-super-voltage-converter-charge-pump-ic/": {
-      "hash": "60df59e95411fc87fdc5443e075f87c0",
-      "lastmod": "2026-12-20"
+      "hash": "ea5eed0a07a1b4706ed7632e33b6c21a",
+      "lastmod": "2026-12-22"
     },
     "https://ichouse.lk/timers-oscillators/timer-ics/icm7555ipaz-cmos-555-timer-ic-8pin-pdip-buy-original/": {
       "hash": "1c2219c40bcad6ad1008abaaa05ba05e",
@@ -225,8 +225,8 @@
       "lastmod": "2026-12-18"
     },
     "https://ichouse.lk/microcontrollers-processors/arduino-avr-pic-arm-esp/stm32f100v8t6b-32bit-arm-cortexm3-microcontroller-ic/": {
-      "hash": "39953e12ff9c3d4a9e66b2dd2732fe39",
-      "lastmod": "2026-12-19"
+      "hash": "e211b1f74639c8c4055ee07d5660be7c",
+      "lastmod": "2026-12-22"
     },
     "https://ichouse.lk/voltage-regulators-power-management/switching-regulators-dcdc/sti3411a-s15b-2a-synchronous-buck-dcdc-converter-ic-sot235/": {
       "hash": "39af1a4c3b3bed8fc4313d898d8cc5ef",
@@ -241,7 +241,7 @@
       "lastmod": "2026-12-20"
     },
     "https://ichouse.lk/voltage-regulators-power-management/pwm-controller-ics/tl494cn-pwm-controller-ic-16pin-pdip-texas-instruments/": {
-      "hash": "612d60b4ea111cca307dc386c4c1f053",
+      "hash": "7e652bfa4952f0465fed28d01e25eb8f",
       "lastmod": "2026-12-22"
     },
     "https://ichouse.lk/audio-amplifier-ics/quad-opamps-jfet-opamps/tl084cn-quad-jfetinput-operational-amplifier-ic-14pin-dip/": {
@@ -285,7 +285,7 @@
       "lastmod": "2026-12-17"
     },
     "https://ichouse.lk/voltage-regulators-power-management/linear-voltage-regulators/tps77018dbvr-18v-100ma-low-dropout-linear-voltage-regulator/": {
-      "hash": "2afbf671ad291b8bee0c34284bdf1f79",
+      "hash": "06ca6e03851658513303b7c4c42c97e2",
       "lastmod": "2026-12-22"
     }
   }
